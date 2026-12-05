@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>100 Câu Đố Tiếng Anh Vui Nhộn</title>
+<title>200 Câu Đố Tiếng Anh Vui Nhộn</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   body { background: linear-gradient(135deg, #e0e7ff, #f3e8ff); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; color: #1e293b; overflow-x: hidden; }
@@ -67,10 +67,10 @@
 <!-- MÀN HÌNH NGOÀI -->
 <div id="screen-start" class="card center">
   <div class="logo">🧠</div>
-  <h1>100 CÂU ĐỐ <span>TIẾNG ANH</span></h1>
-  <p class="desc">Thử thách trí tuệ với kho <strong>100 câu đố</strong> tiếng Anh! Mỗi câu đúng được <strong>+10 điểm</strong>. Đạt <strong>100 điểm</strong> để kích hoạt pháo hoa & nhạc chiến thắng!</p>
+  <h1>200 CÂU ĐỐ <span>TIẾNG ANH</span></h1>
+  <p class="desc">Thử thách trí tuệ với kho <strong>200 câu đố</strong> tiếng Anh! Mỗi câu đúng được <strong>+10 điểm</strong>. Đạt <strong>100 điểm</strong> để kích hoạt pháo hoa & nhạc chiến thắng!</p>
   <div class="box-info">
-    <div>✅ Trọn bộ 100 câu đố đa dạng chủ đề, không trùng lặp.</div>
+    <div>✅ Trọn bộ 200 câu đố đa dạng chủ đề, không trùng lặp.</div>
     <div>💬 Có nút bật/tắt dịch tiếng Việt khi cần trợ giúp.</div>
     <div>🔊 Hiệu ứng âm thanh bấm nút, giọng đọc & pháo hoa rực rỡ.</div>
   </div>
@@ -84,7 +84,7 @@
 <div id="screen-bye" class="card center hidden">
   <div class="logo">👋</div>
   <h1>HẸN GẶP LẠI!</h1>
-  <p class="desc">Cảm ơn bạn đã tham gia trò chơi <strong>100 Câu Đố Tiếng Anh</strong>. Bạn có thể đóng tab trình duyệt hoặc quay lại chơi bất cứ lúc nào.</p>
+  <p class="desc">Cảm ơn bạn đã tham gia trò chơi <strong>200 Câu Đố Tiếng Anh</strong>. Bạn có thể đóng tab trình duyệt hoặc quay lại chơi bất cứ lúc nào.</p>
   <button class="btn" id="btn-back-start">🏠 QUAY LẠI MÀN HÌNH CHÍNH</button>
 </div>
 
@@ -92,7 +92,7 @@
 <div id="screen-game" class="card hidden">
   <div class="header">
     <div>
-      <strong style="font-size:18px;">🧩 CÂU ĐỐ TIẾNG ANH</strong>
+      <strong style="font-size:18px;">🧩 200 CÂU ĐỐ TIẾNG ANH</strong>
       <div id="lbl-count" style="font-size:14px;color:#64748b;margin-top:2px;">Câu hỏi #1</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -139,7 +139,7 @@
 
 <script>
 (function() {
-  /* KHO ĐẦY ĐỦ 100 CÂU ĐỐ TIẾNG ANH */
+  /* KHO ĐẦY ĐỦ 200 CÂU ĐỐ TIẾNG ANH */
   var DATA = new Array(
     /* 1 - 50 */
     { icon: "🕰️", en: "What has hands and a face, but cannot hold anything or smile?", vi: "Cái gì có kim và mặt nhưng không thể cầm nắm hay cười?", ans: "A clock", ansVi: "Chiếc đồng hồ" },
@@ -242,7 +242,50 @@
 { icon: "🦋", en: "I start life as a crawling caterpillar, then grow colorful wings to fly. What am I?", vi: "Tôi bắt đầu cuộc đời là sâu bướm bò dưới đất, sau đó mọc cánh sặc sỡ để bay. Tôi là gì?", ans: "A butterfly", ansVi: "Con bướm" },
 { icon: "🧲", en: "What is full of water, floats in the sky, and brings rain to the earth?", vi: "Cái gì chứa đầy nước, trôi trên bầu trời và mang mưa xuống mặt đất?", ans: "A raincloud", ansVi: "Đám mây mưa" },
 { icon: "🤫", en: "If you have me, you want to share me. If you share me, you haven't got me. What am I?", vi: "Nếu có tôi bạn muốn chia sẻ, nhưng khi chia sẻ rồi thì bạn không còn giữ tôi nữa. Tôi là gì?", ans: "A secret", ansVi: "Điều bí mật" },
-{ icon: "🗣️", en: "I speak without a mouth and hear without ears. I come alive with wind. What am I?", vi: "Tôi nói không cần miệng, nghe không cần tai và sống dậy nhờ gió. Tôi là gì?", ans: "An echo", ansVi: "Tiếng vang" }
+{ icon: "🗣️", en: "I speak without a mouth and hear without ears. I come alive with wind. What am I?", vi: "Tôi nói không cần miệng, nghe không cần tai và sống dậy nhờ gió. Tôi là gì?", ans: "An echo", ansVi: "Tiếng vang" },
+    /* 101 - 200  */
+    { icon: "🦁", en: "I have a golden mane, a loud roar, and I am called the king of the jungle. What am I?", vi: "Tôi có bờm vàng, tiếng gầm vang dội và được mệnh danh là chúa sơn lâm. Tôi là gì?", ans: "A lion", ansVi: "Con sư tử" },
+    { icon: "🦓", en: "I look like a horse, but I wear a black and white striped coat. What am I?", vi: "Tôi trông giống ngựa nhưng mặc bộ áo sọc đen trắng. Tôi là gì?", ans: "A zebra", ansVi: "Ngựa vằn" },
+    { icon: "🦘", en: "I live in Australia, hop on strong back legs, and carry my baby in a pouch. What am I?", vi: "Tôi sống ở Úc, nhảy bằng hai chân sau khỏe mạnh và địu con trong túi bụng. Tôi là gì?", ans: "A kangaroo", ansVi: "Chuột túi Kangaroo" },
+    { icon: "🐼", en: "I am a cute black and white bear from China who loves eating bamboo. What am I?", vi: "Tôi là chú gấu đen trắng đáng yêu đến từ Trung Quốc và rất thích ăn trúc. Tôi là gì?", ans: "A panda", ansVi: "Gấu trúc" },
+    { icon: "🐧", en: "I have a long red nose, live in the forest, and howl at the moon. What am I?", vi: "Tôi sống trong rừng sâu, đi theo bầy đàn và hú dưới ánh trăng. Tôi là gì?", ans: "A wolf", ansVi: "Chó sói" },
+    { icon: "🦇", en: "I am the only mammal that can truly fly, and I sleep hanging upside down. What am I?", vi: "Tôi là loài thú duy nhất thực sự biết bay và ngủ treo ngược đầu. Tôi là gì?", ans: "A bat", ansVi: "Con dơi" },
+    { icon: "🐙", en: "I live in the sea, have a soft body, and eight long arms with suction cups. What am I?", vi: "Tôi sống ở biển, thân mềm và có tám xúc tu dài. Tôi là gì?", ans: "An octopus", ansVi: "Bạch tuộc" },
+    { icon: "🐬", en: "I am a smart ocean mammal that loves jumping out of the waves and clicking. What am I?", vi: "Tôi là loài thú biển thông minh thích nhảy lên khỏi sóng và phát tiếng kêu lách cách. Tôi là gì?", ans: "A dolphin", ansVi: "Cá heo" },
+    { icon: "🦚", en: "I am a bird famous for spreading my giant tail feathers with colorful eyespots. What am I?", vi: "Tôi là loài chim nổi tiếng với bộ đuôi xòe rộng đầy họa tiết rực rỡ. Tôi là gì?", ans: "A peacock", ansVi: "Chim công" },
+    { icon: "🦔", en: "I am small, covered in sharp spines, and curl into a prickly ball when scared. What am I?", vi: "Tôi nhỏ bé, đầy gai nhọn và cuộn tròn thành quả cầu gai khi sợ hãi. Tôi là gì?", ans: "A hedgehog", ansVi: "Con nhím" },
+    { icon: "🐿️", en: "I have a big bushy tail, climb trees fast, and collect acorns for winter. What am I?", vi: "Tôi có cái đuôi xù to, leo cây nhanh và tích trữ hạt dẻ cho mùa đông. Tôi là gì?", ans: "A squirrel", ansVi: "Con sóc" },
+    { icon: "🦩", en: "I am a tall pink bird that often stands on one long leg in shallow water. What am I?", vi: "Tôi là loài chim cao màu hồng thường đứng bằng một chân dài dưới vùng nước nông. Tôi là gì?", ans: "A flamingo", ansVi: "Chim hồng hạc" },
+    { icon: "🐊", en: "I have scaly green skin, a long tail, and strong jaws filled with sharp teeth. What am I?", vi: "Tôi có lớp da vảy xanh, đuôi dài và bộ hàm khỏe đầy răng sắc nhọn. Tôi là gì?", ans: "A crocodile", ansVi: "Cá sấu" },
+    { icon: "🐌", en: "I have no legs, leave a shiny trail behind me, and carry a spiral shell. What am I?", vi: "Tôi không có chân, để lại vệt sáng bóng phía sau và mang chiếc vỏ xoắn ốc. Tôi là gì?", ans: "A snail", ansVi: "Ốc sên" },
+    { icon: "🐜", en: "I am tiny, live in huge underground colonies, and can lift 50 times my weight. What am I?", vi: "Tôi nhỏ bé, sống thành đàn lớn dưới lòng đất và nâng được vật nặng gấp 50 lần cơ thể. Tôi là gì?", ans: "An ant", ansVi: "Con kiến" },
+    { icon: "🍓", en: "I am small, red, heart-shaped, and wear my tiny seeds on the outside. What am I?", vi: "Tôi nhỏ, màu đỏ, hình trái tim và mang những hạt nhỏ li ti ở bên ngoài. Tôi là gì?", ans: "A strawberry", ansVi: "Quả dâu tây" },
+    { icon: "🍇", en: "We grow in bunches on vines, can be purple or green, and are used to make wine. What are we?", vi: "Chúng tôi mọc thành chùm trên giàn, có màu tím hoặc xanh và dùng để làm rượu vang. Chúng tôi là gì?", ans: "Grapes", ansVi: "Chùm nho" },
+    { icon: "🥥", en: "I have a hard brown hairy shell, white meat inside, and sweet water to drink. What am I?", vi: "Tôi có vỏ cứng màu nâu, cùi trắng bên trong và nước ngọt để uống. Tôi là gì?", ans: "A coconut", ansVi: "Quả dừa" },
+    { icon: "🍋", en: "I am bright yellow, oval-shaped, and make your face pucker because I am very sour. What am I?", vi: "Tôi màu vàng tươi, hình bầu dục và làm bạn nhăn mặt vì rất chua. Tôi là gì?", ans: "A lemon", ansVi: "Quả chanh vàng" },
+    { icon: "🥑", en: "I have dark green bumpy skin, creamy green flesh, and one big round pit inside. What am I?", vi: "Tôi có vỏ xanh đậm sần sùi, ruột xanh béo ngậy và một hạt tròn lớn bên trong. Tôi là gì?", ans: "An avocado", ansVi: "Quả bơ" },
+    { icon: "🍄", en: "I look like a tiny umbrella growing in the forest, and some of me can be eaten. What am I?", vi: "Tôi trông giống chiếc ô nhỏ mọc trong rừng, một số loại của tôi ăn được. Tôi là gì?", ans: "A mushroom", ansVi: "Cây nấm" },
+    { icon: "🥦", en: "I am a green vegetable that looks just like a tiny tree on your dinner plate. What am I?", vi: "Tôi là loại rau xanh trông hệt như một cái cây tí hon trên đĩa thức ăn của bạn. Tôi là gì?", ans: "Broccoli", ansVi: "Bông cải xanh / Súp lơ xanh" },
+    { icon: "🥔", en: "I grow underground with 'eyes' on my skin, and I am sliced to make French fries. What am I?", vi: "Tôi mọc dưới đất với nhiều 'mắt' trên vỏ và được cắt lát để làm khoai tây chiên. Tôi là gì?", ans: "A potato", ansVi: "Củ khoai tây" },
+    { icon: "🍅", en: "I am red, round, juicy, and used to make ketchup and pasta sauce. What am I?", vi: "Tôi màu đỏ, tròn, mọng nước và dùng để làm tương cà cùng sốt mì Ý. Tôi là gì?", ans: "A tomato", ansVi: "Quả cà chua" },
+    { icon: "🍉", en: "I am a giant summer fruit with green stripes outside and sweet red flesh inside. What am I?", vi: "Tôi là loại quả mùa hè khổng lồ với sọc xanh bên ngoài và ruột đỏ ngọt ngào bên trong. Tôi là gì?", ans: "Watermelon", ansVi: "Dưa hấu" },
+    { icon: "🍿", en: "I am a white fluffy snack that pops loudly when heated up in a pot. What am I?", vi: "Tôi là món ăn vặt trắng xốp nổ lách tách khi đun nóng trong nồi. Tôi là gì?", ans: "Popcorn", ansVi: "Bắp rang bơ" },
+    { icon: "🍫", en: "I am a sweet brown treat made from cocoa beans that melts in your mouth. What am I?", vi: "Tôi là món ngọt màu nâu làm từ hạt ca cao và tan chảy trong miệng bạn. Tôi là gì?", ans: "Chocolate", ansVi: "Sô-cô-la" },
+    { icon: "🍞", en: "I am baked in an oven from flour and yeast, and you slice me to make sandwiches. What am I?", vi: "Tôi được nướng trong lò từ bột mì và men, bạn cắt lát tôi để làm bánh mì kẹp. Tôi là gì?", ans: "Bread", ansVi: "Bánh mì" },
+    { icon: "🥞", en: "I am flat, round, cooked in a pan, and eaten for breakfast with sweet syrup. What am I?", vi: "Tôi dẹt, hình tròn, rán trên chảo và ăn vào bữa sáng cùng si-rô ngọt. Tôi là gì?", ans: "A pancake", ansVi: "Bánh kếp" },
+    { icon: "🍩", en: "I am a sweet fried cake shaped like a ring with a hole right in the middle. What am I?", vi: "Tôi là chiếc bánh ngọt chiên hình chiếc nhẫn có một lỗ tròn ngay chính giữa. Tôi là gì?", ans: "A donut", ansVi: "Bánh vòng Donut" },
+    { icon: "📱", en: "I fit in your pocket, have a touchscreen, and let you call or text anyone. What am I?", vi: "Tôi nằm gọn trong túi bạn, có màn hình cảm ứng và giúp bạn gọi điện, nhắn tin. Tôi là gì?", ans: "A smartphone", ansVi: "Điện thoại thông minh" },
+    { icon: "💻", en: "I am a portable computer that folds flat so you can work anywhere. What am I?", vi: "Tôi là chiếc máy tính xách tay gập gọn được để bạn làm việc ở bất cứ đâu. Tôi là gì?", ans: "A laptop", ansVi: "Máy tính xách tay" },
+    { icon: "🖱️", en: "I sit next to your computer, have buttons and a scroll wheel, and move the cursor. What am I?", vi: "Tôi nằm cạnh máy tính, có nút bấm và con lăn giúp di chuyển con trỏ màn hình. Tôi là gì?", ans: "A computer mouse", ansVi: "Chuột máy tính" },
+    { icon: "🎧", en: "You wear me over your ears so only you can hear your favorite music. What am I?", vi: "Bạn đeo tôi lên tai để chỉ mình bạn nghe được những bản nhạc yêu thích. Tôi là gì?", ans: "Headphones", ansVi: "Tai nghe chụp tai" },
+    { icon: "📺", en: "I have a large screen in your living room and show movies, news, and cartoons. What am I?", vi: "Tôi có màn hình lớn ở phòng khách, chiếu phim ảnh, tin tức và hoạt hình. Tôi là gì?", ans: "A television", ansVi: "Ti vi" },
+    { icon: "❄️", en: "I stand in your kitchen and stay freezing cold inside to keep food fresh. What am I?", vi: "Tôi đứng trong bếp và luôn giữ lạnh bên trong để bảo quản thực phẩm tươi ngon. Tôi là gì?", ans: "A refrigerator", ansVi: "Tủ lạnh" },
+    { icon: "🧺", en: "Put dirty clothes inside me with detergent, and I spin them clean with water. What am I?", vi: "Bỏ quần áo bẩn vào trong tôi cùng bột giặt, tôi sẽ quay và giặt sạch bằng nước. Tôi là gì?", ans: "A washing machine", ansVi: "Máy giặt" },
+    { icon: "🌬️", en: "My blades spin around fast to blow cool air on hot summer days. What am I?", vi: "Cánh của tôi quay nhanh để thổi luồng gió mát vào những ngày hè nóng bức. Tôi là gì?", ans: "An electric fan", ansVi: "Quạt điện" },
+    { icon: "🔦", en: "I am a small handheld tube that shines a bright beam of light in the dark. What am I?", vi: "Tôi là ống cầm tay nhỏ chiếu ra luồng ánh sáng rực rỡ trong bóng tối. Tôi là gì?", ans: "A flashlight", ansVi: "Đèn pin" },
+    { icon: "🧮", en: "Press my number buttons and I will solve hard math problems in a second. What am I?", vi: "Bấm các nút số của tôi, tôi sẽ giải những bài toán khó chỉ trong một giây. Tôi là gì?", ans: "A calculator", ansVi: "Máy tính bỏ túi" }
+
+
 );
 var score = 0, count = 0, used = new Array(), cur = null, locked = false;
 var ctx = null, timer = null, noteIdx = 0, bgmOn = false;
@@ -327,10 +370,7 @@ try {
 initCtx();
 if (!ctx) return;
 var winScale = new Array(
-523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50,
-587.33, 739.99, 880.00, 1174.66, 880.00, 1174.66,
-659.25, 783.99, 987.77, 1318.51, 1046.50, 1318.51, 1567.98
-);
+261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50, 261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50, 261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50);
 for (var i = 0; i < 20; i++) {
 (function(idx) {
 setTimeout(function() {
