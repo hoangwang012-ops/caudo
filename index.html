@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Câu Đố Tiếng Anh Vui Nhộn</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: linear-gradient(135deg, #e0e7ff, #f3e8ff); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; color: #1e293b; overflow-x: hidden; }
+  .hidden { display: none !important; }
+  .card { background: #fff; border-radius: 26px; padding: 32px; width: 100%; max-width: 660px; box-shadow: 0 12px 30px rgba(0,0,0,0.1); position: relative; z-index: 10; }
+  .center { text-align: center; }
+  .logo { width: 82px; height: 82px; margin: 0 auto 18px; border-radius: 22px; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; font-size: 42px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 15px rgba(234, 88, 12, 0.3); }
+  h1 { font-size: 32px; font-weight: 900; margin-bottom: 12px; }
+  h1 span { color: #4f46e5; }
+  .desc { font-size: 22px; color: #475569; line-height: 1.6; margin-bottom: 22px; }
+  .box-info { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 10px; text-align: left; font-size: 22px; color: #334155; margin-bottom: 24px; line-height: 1.9; }
+  
+  .btn-group { display: flex; flex-direction: column; gap: 12px; }
+  .btn { width: 100%; padding: 8px; border: none; border-radius: 16px; background: linear-gradient(90deg, #4f46e5, #2563eb); color: #fff; font-size: 19px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(79,70,229,0.25); transition: transform 0.1s; }
+  .btn:hover { opacity: 0.95; }
+  .btn:active { transform: scale(0.98); }
+  .btn-out { width: 100%; padding: 8px; border: 2px solid #fecaca; border-radius: 16px; background: #fef2f2; color: #dc2626; font-size: 18px; font-weight: 800; cursor: pointer; transition: transform 0.1s; }
+  .btn-out:hover { background: #fee2e2; }
+  .btn-out:active { transform: scale(0.98); }
+
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+  .btn-sm { padding: 9px 14px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f1f5f9; font-size: 14px; font-weight: 700; cursor: pointer; color: #1e293b; transition: transform 0.1s; }
+  .btn-sm:active { transform: scale(0.96); }
+  .btn-home { padding: 9px 14px; border-radius: 12px; border: 1px solid #c7d2fe; background: #eef2ff; font-size: 14px; font-weight: 800; cursor: pointer; color: #4338ca; transition: transform 0.1s; }
+  .btn-home:hover { background: #e0e7ff; }
+  .btn-home:active { transform: scale(0.96); }
+  .score { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 9px 14px; border-radius: 12px; font-size: 15px; font-weight: 800; }
+  
+  .bar-bg { width: 100%; height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
+  .bar-fg { height: 100%; width: 0%; background: linear-gradient(90deg, #4f46e5, #10b981); transition: width 0.3s; }
+  
+  .q-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; margin: 14px 0 20px; }
+  .q-en { font-size: 22px; font-weight: 800; line-height: 1.55; color: #0f172a; }
+  .q-vi { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 17px; color: #7e22ce; font-weight: 700; line-height: 1.5; }
+  
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 15px; background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; cursor: pointer; text-align: left; transition: transform 0.1s, background 0.15s; }
+  .opt:hover:not(:disabled) { border-color: #6366f1; background: #eef2ff; }
+  .opt:active:not(:disabled) { transform: scale(0.98); }
+  .opt.ok { border-color: #10b981; background: #ecfdf5; }
+  .opt.no { border-color: #ef4444; background: #fef2f2; }
+  .badge { width: 34px; height: 34px; border-radius: 10px; background: #f1f5f9; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ico { font-size: 28px; flex-shrink: 0; }
+  .txt-en { font-weight: 800; font-size: 18px; color: #0f172a; }
+  .txt-vi { font-size: 14px; color: #475569; margin-top: 2px; }
+  
+  .msg { padding: 15px; border-radius: 14px; text-align: center; margin-bottom: 16px; font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .msg.ok { background: #d1fae5; color: #065f46; }
+  .msg.no { background: #fee2e2; color: #991b1b; }
+  
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.75); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 40; }
+  .modal-card { background: #fff; border-radius: 26px; padding: 32px; max-width: 440px; width: 100%; text-align: center; border: 4px solid #fcd34d; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  #fx-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas" class="hidden"></canvas>
+
+<!-- MÀN HÌNH NGOÀI -->
+<div id="screen-start" class="card center">
+  <div class="logo">🧠</div>
+  <h1>100 CÂU ĐỐ <span>TIẾNG ANH</span></h1>
+  <p class="desc">Thử thách trí tuệ với kho <strong>100 câu đố</strong> tiếng Anh! Mỗi câu đúng được <strong>+10 điểm</strong>. Đạt <strong>100 điểm</strong> để kích hoạt pháo hoa & nhạc chiến thắng!</p>
+  <div class="box-info">
+    <div>✅ Trọn bộ 100 câu đố đa dạng chủ đề, không trùng lặp.</div>
+    <div>💬 Có nút bật/tắt dịch tiếng Việt khi cần trợ giúp.</div>
+    <div>🔊 Hiệu ứng âm thanh bấm nút, giọng đọc & pháo hoa rực rỡ.</div>
+  </div>
+  <div class="btn-group">
+    <button class="btn" id="btn-start">▶ BẮT ĐẦU CHƠI</button>
+    <button class="btn-out" id="btn-exit">🚪 THOÁT</button>
+  </div>
+</div>
+
+<!-- MÀN HÌNH TẠM BIỆT KHI NHẤN THOÁT -->
+<div id="screen-bye" class="card center hidden">
+  <div class="logo">👋</div>
+  <h1>HẸN GẶP LẠI!</h1>
+  <p class="desc">Cảm ơn bạn đã tham gia trò chơi <strong>100 Câu Đố Tiếng Anh</strong>. Bạn có thể đóng tab trình duyệt hoặc quay lại chơi bất cứ lúc nào.</p>
+  <button class="btn" id="btn-back-start">🏠 QUAY LẠI MÀN HÌNH CHÍNH</button>
+</div>
+
+<!-- MÀN HÌNH CHƠI GAME -->
+<div id="screen-game" class="card hidden">
+  <div class="header">
+    <div>
+      <strong style="font-size:18px;">🧩 CÂU ĐỐ TIẾNG ANH</strong>
+      <div id="lbl-count" style="font-size:14px;color:#64748b;margin-top:2px;">Câu hỏi #1</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="btn-home" id="btn-home">🏠 Home</button>
+      <button class="btn-sm" id="btn-bgm">🔊 Nhạc: Bật</button>
+      <div class="score">⭐ <span id="lbl-score">0</span> / 100</div>
+    </div>
+  </div>
+
+  <div class="bar-bg"><div class="bar-fg" id="bar-progress"></div></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="background:#fef3c7;color:#92400e;font-size:14px;font-weight:800;padding:6px 12px;border-radius:99px;">💡 What am I?</span>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-sm" id="btn-speak">🔊 Nghe lại</button>
+      <button class="btn-sm" id="btn-sub">💬 Dịch tiếng Việt</button>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-en" id="txt-en"></div>
+    <div class="q-vi hidden" id="txt-vi"></div>
+  </div>
+
+  <div class="grid" id="box-options"></div>
+  <div class="msg hidden" id="box-msg"></div>
+  <button class="btn hidden" id="btn-next">Câu Đố Tiếp Theo ➔</button>
+</div>
+
+<!-- BẢNG CHÚC MỪNG CHIẾN THẮNG -->
+<div id="modal-win" class="modal hidden">
+  <div class="modal-card">
+    <div style="font-size:64px;margin-bottom:10px;">🏆🎉</div>
+    <h2 style="font-size:26px;font-weight:900;margin-bottom:10px;">CHÚC MỪNG CHIẾN THẮNG!</h2>
+    <p style="font-size:16px;color:#475569;line-height:1.6;margin-bottom:24px;">
+      Bạn đã xuất sắc đạt mốc <strong style="color:#059669;">100 ĐIỂM</strong>! Trí thông minh và vốn từ vựng tiếng Anh của bạn thật tuyệt vời!
+    </p>
+    <div class="btn-group">
+      <button class="btn" id="btn-restart">🔄 Chơi Lại Từ Đầu</button>
+      <button class="btn-home" id="btn-win-home" style="padding:14px;font-size:16px;">🏠 Về Màn Hình Home</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  /* KHO ĐẦY ĐỦ 100 CÂU ĐỐ TIẾNG ANH */
+  var DATA = new Array(
+    /* 1 - 50 */
+    { icon: "🕰️", en: "What has hands and a face, but cannot hold anything or smile?", vi: "Cái gì có kim và mặt nhưng không thể cầm nắm hay cười?", ans: "A clock", ansVi: "Chiếc đồng hồ" },
+    { icon: "🧺", en: "What gets wetter and wetter the more it dries?", vi: "Cái gì càng lau khô thì lại càng ướt?", ans: "A towel", ansVi: "Cái khăn tắm" },
+    { icon: "⌨️", en: "What has keys that open no locks, space but no room?", vi: "Cái gì có phím nhưng không mở được khóa?", ans: "A keyboard", ansVi: "Bàn phím máy tính" },
+    { icon: "🥚", en: "What has to be broken before you can use it?", vi: "Cái gì phải đập vỡ trước khi dùng?", ans: "An egg", ansVi: "Quả trứng" },
+    { icon: "☂️", en: "What goes up when rain comes down?", vi: "Cái gì đi lên khi mưa rơi xuống?", ans: "An umbrella", ansVi: "Cái ô / Cái dù" },
+    { icon: "👔", en: "What has a neck without a head, and two arms without hands?", vi: "Cái gì có cổ không đầu, có tay không bàn tay?", ans: "A shirt", ansVi: "Chiếc áo sơ mi" },
+    { icon: "🪮", en: "What has teeth that cannot bite?", vi: "Cái gì có nhiều răng nhưng không cắn được?", ans: "A comb", ansVi: "Cái lược" },
+    { icon: "🪪", en: "What belongs to you, but other people use it more than you do?", vi: "Cái gì của bạn nhưng người khác dùng nhiều hơn bạn?", ans: "Your name", ansVi: "Tên của bạn" },
+{ icon: "📮", en: "What travels all around the world while staying in a corner?", vi: "Cái gì đi khắp thế giới mà vẫn nằm yên ở một góc?", ans: "A stamp", ansVi: "Con tem thư" },
+{ icon: "🕯️", en: "I am tall when I am young, and short when I am old. What am I?", vi: "Tôi cao khi trẻ và thấp dần khi già. Tôi là gì?", ans: "A candle", ansVi: "Cây nến" },
+{ icon: "🪡", en: "What has one eye, but cannot see?", vi: "Cái gì có một mắt nhưng không thể nhìn?", ans: "A needle", ansVi: "Cây kim khâu" },
+{ icon: "🧽", en: "What is full of holes but still holds water?", vi: "Cái gì đầy lỗ thủng nhưng vẫn giữ được nước?", ans: "A sponge", ansVi: "Miếng bọt biển" },
+{ icon: "🪑", en: "What has legs, but doesn't walk?", vi: "Cái gì có chân nhưng không biết đi?", ans: "A table", ansVi: "Cái bàn" },
+{ icon: "🤧", en: "What can you catch, but never throw?", vi: "Cái gì bạn có thể bắt nhưng không thể ném?", ans: "A cold", ansVi: "Cơn cảm lạnh" },
+{ icon: "📕", en: "What has words, but never speaks?", vi: "Cái gì có chữ nhưng không bao giờ nói?", ans: "A book", ansVi: "Quyển sách" },
+{ icon: "🗺️", en: "I have cities, but no houses. I have mountains, but no trees. What am I?", vi: "Tôi có thành phố không nhà, có núi không cây. Tôi là gì?", ans: "A map", ansVi: "Tấm bản đồ" },
+{ icon: "🫖", en: "What begins with T, ends with T, and has T in it?", vi: "Cái gì bắt đầu bằng T, kết thúc bằng T và chứa trà?", ans: "A teapot", ansVi: "Ấm pha trà" },
+{ icon: "🧤", en: "What has a thumb and four fingers, but is not alive?", vi: "Cái gì có ngón cái và 4 ngón tay nhưng không sống?", ans: "A glove", ansVi: "Chiếc găng tay" },
+{ icon: "🔮", en: "What is always in front of you, but cannot be seen?", vi: "Cái gì luôn ở trước mắt nhưng không thể nhìn thấy?", ans: "The future", ansVi: "Tương lai" },
+{ icon: "🌽", en: "What has an ear, but cannot hear?", vi: "Cái gì có tai nhưng không thể nghe?", ans: "Corn", ansVi: "Bắp ngô" },
+{ icon: "🪜", en: "What goes up and down, but does not move?", vi: "Cái gì đi lên đi xuống nhưng đứng yên một chỗ?", ans: "Stairs", ansVi: "Cầu thang" },
+{ icon: "☁️", en: "I fly without wings. I cry without eyes. What am I?", vi: "Tôi bay không cánh, khóc không mắt. Tôi là gì?", ans: "A cloud", ansVi: "Đám mây" },
+{ icon: "🏞️", en: "What has a bed, but never sleeps, and a mouth, but never speaks?", vi: "Cái gì có lòng không ngủ, có miệng không nói?", ans: "A river", ansVi: "Dòng sông" },
+{ icon: "🎹", en: "What has 88 keys, but cannot open a single door?", vi: "Cái gì có 88 phím nhưng không mở được cửa?", ans: "A piano", ansVi: "Đàn Piano" },
+{ icon: "🍄", en: "What kind of room has no doors or windows?", vi: "Loại phòng nào không có cửa ra vào hay cửa sổ?", ans: "A mushroom", ansVi: "Cây nấm" },
+{ icon: "💡", en: "What can fill a room, but takes up no space?", vi: "Cái gì lấp đầy căn phòng nhưng không chiếm diện tích?", ans: "Light", ansVi: "Ánh sáng" },
+{ icon: "👅", en: "What tastes better than it smells?", vi: "Cái gì nếm giỏi hơn ngửi?", ans: "Your tongue", ansVi: "Cái lưỡi" },
+{ icon: "9️⃣", en: "What becomes smaller when you turn it upside down?", vi: "Số nào nhỏ đi khi lật ngược lại?", ans: "The number 9", ansVi: "Số 9" },
+{ icon: "🪞", en: "I look at you, you look at me. I raise my right, you raise your left. What am I?", vi: "Tôi nhìn bạn, bạn nhìn tôi. Tôi giơ tay phải, bạn giơ tay trái. Tôi là gì?", ans: "A mirror", ansVi: "Chiếc gương" },
+{ icon: "🧅", en: "Take off my skin and I won't cry, but you will! What am I?", vi: "Lột vỏ tôi ra tôi không khóc, nhưng bạn sẽ khóc đấy! Tôi là gì?", ans: "An onion", ansVi: "Củ hành tây" },
+{ icon: "✏️", en: "I am taken from a mine and shut inside a wooden case, used by almost everyone. What am I?", vi: "Tôi được lấy từ mỏ, bọc trong vỏ gỗ và hầu như ai cũng dùng. Tôi là gì?", ans: "A pencil", ansVi: "Cây bút chì" },
+{ icon: "📅", en: "What has 12 months, 52 weeks, and 365 days?", vi: "Cái gì có 12 tháng, 52 tuần và 365 ngày?", ans: "A calendar", ansVi: "Cuốn lịch" },
+{ icon: "🪙", en: "What has a head and a tail, but no body?", vi: "Cái gì có đầu và đuôi nhưng không có thân?", ans: "A coin", ansVi: "Đồng xu" },
+{ icon: "👟", en: "What has a tongue, cannot walk, but gets around a lot?", vi: "Cái gì có lưỡi, không tự đi được nhưng lại đi khắp nơi?", ans: "A shoe", ansVi: "Chiếc giày" },
+{ icon: "🕳️", en: "The more you take away from me, the bigger I become. What am I?", vi: "Bạn càng lấy bớt đi từ tôi, tôi lại càng lớn hơn. Tôi là gì?", ans: "A hole", ansVi: "Cái hố" },
+{ icon: "👤", en: "I follow you all day long, but when night comes I disappear. What am I?", vi: "Tôi theo bạn suốt cả ngày, nhưng khi đêm xuống tôi biến mất. Tôi là gì?", ans: "Your shadow", ansVi: "Cái bóng của bạn" },
+{ icon: "🍌", en: "What is yellow, has a peel, and monkeys love to eat it?", vi: "Cái gì màu vàng, có vỏ lột được và loài khỉ rất thích ăn?", ans: "A banana", ansVi: "Quả chuối" },
+{ icon: "🍍", en: "I wear a green crown, I am prickly outside and sweet inside. What am I?", vi: "Tôi đội vương miện xanh, bên ngoài gai góc, bên trong ngọt ngào. Tôi là gì?", ans: "A pineapple", ansVi: "Quả dứa / Quả thơm" },
+{ icon: "❄️", en: "I fall from the sky in winter, I am white and cold, and I melt in the sun. What am I?", vi: "Tôi rơi từ bầu trời vào mùa đông, trắng và lạnh, tan chảy dưới nắng. Tôi là gì?", ans: "Snow", ansVi: "Tuyết" },
+{ icon: "🌈", en: "I appear after the rain with seven bright colors in the sky. What am I?", vi: "Tôi xuất hiện sau cơn mưa với 7 sắc màu rực rỡ trên bầu trời. Tôi là gì?", ans: "A rainbow", ansVi: "Cầu vồng" },
+{ icon: "🐝", en: "I have wings, I make sweet honey, and I can sting. What am I?", vi: "Tôi có cánh, làm ra mật ngọt và biết châm chích. Tôi là gì?", ans: "A bee", ansVi: "Con ong" },
+{ icon: "🦒", en: "I am the tallest animal on land with a very long neck. What am I?", vi: "Tôi là loài vật cao nhất trên cạn với chiếc cổ rất dài. Tôi là gì?", ans: "A giraffe", ansVi: "Hươu cao cổ" },
+{ icon: "🍉", en: "I am green outside, red inside, full of black seeds, and juicy. What am I?", vi: "Tôi vỏ xanh ruột đỏ, nhiều hạt đen và mọng nước. Tôi là gì?", ans: "A watermelon", ansVi: "Quả dưa hấu" },
+{ icon: "📚", en: "I have many stories and knowledge, and I live in a library. What am I?", vi: "Tôi chứa nhiều câu chuyện và kiến thức, sống ở thư viện. Tôi là gì?", ans: "Books", ansVi: "Những cuốn sách" },
+{ icon: "✂️", en: "I have two sharp blades and two rings for your fingers. I cut paper. What am I?", vi: "Tôi có hai lưỡi sắc và hai vòng xỏ ngón tay, dùng để cắt giấy. Tôi là gì?", ans: "Scissors", ansVi: "Cái kéo" },
+{ icon: "🪥", en: "You put paste on me and use me every morning and night for your teeth. What am I?", vi: "Bạn bôi kem lên tôi và dùng mỗi sáng tối để làm sạch răng. Tôi là gì?", ans: "A toothbrush", ansVi: "Bàn chải đánh răng" },
+{ icon: "🎈", en: "Fill me with air and I float up high, pop me with a pin and I go bang! What am I?", vi: "Thổi hơi vào tôi bay lên cao, châm kim vào tôi nổ cái đùng! Tôi là gì?", ans: "A balloon", ansVi: "Quả bóng bay" },
+{ icon: "🌙", en: "I shine brightly in the night sky and change my shape every month. What am I?", vi: "Tôi tỏa sáng trên bầu trời đêm và thay đổi hình dạng mỗi tháng. Tôi là gì?", ans: "The moon", ansVi: "Mặt trăng" },
+{ icon: "🔥", en: "Feed me and I live, give me water and I die. What am I?", vi: "Cho tôi ăn tôi sẽ sống, cho tôi uống nước tôi sẽ chết. Tôi là gì?", ans: "Fire", ansVi: "Ngọn lửa" },
+{ icon: "🧊", en: "I am water, but you can hold me in your hand and put me in your drink. What am I?", vi: "Tôi là nước nhưng bạn có thể cầm trên tay và bỏ vào ly nước uống. Tôi là gì?", ans: "Ice", ansVi: "Nước đá / Viên đá" },
+/* 51 - 100 (50 CÂU MỚI THÊM VÀO) */
+{ icon: "🔑", en: "I am small and made of metal, and I can open locked doors. What am I?", vi: "Tôi nhỏ bé, làm bằng kim loại và có thể mở những cánh cửa khóa. Tôi là gì?", ans: "A key", ansVi: "Chiếc chìa khóa" },
+{ icon: "📷", en: "I capture your smile and freeze moments in time with a flash. What am I?", vi: "Tôi ghi lại nụ cười và lưu giữ khoảnh khắc bằng ánh đèn flash. Tôi là gì?", ans: "A camera", ansVi: "Máy ảnh" },
+{ icon: "🛏️", en: "I have four legs, a mattress, and a pillow. You sleep on me every night. What am I?", vi: "Tôi có bốn chân, nệm và gối. Bạn ngủ trên tôi mỗi đêm. Tôi là gì?", ans: "A bed", ansVi: "Chiếc giường" },
+{ icon: "👓", en: "I sit on your nose and ears to help you see clearly. What am I?", vi: "Tôi nằm trên mũi và tai bạn để giúp bạn nhìn rõ hơn. Tôi là gì?", ans: "Glasses", ansVi: "Cặp kính mắt" },
+{ icon: "🚲", en: "I have two wheels, pedals, and a handlebar, but no engine. What am I?", vi: "Tôi có hai bánh xe, bàn đạp và tay lái nhưng không có động cơ. Tôi là gì?", ans: "A bicycle", ansVi: "Xe đạp" },
+{ icon: "☀️", en: "I rise in the east, set in the west, and keep the Earth warm. What am I?", vi: "Tôi mọc ở đằng đông, lặn ở đằng tây và sưởi ấm Trái Đất. Tôi là gì?", ans: "The sun", ansVi: "Mặt trời" },
+{ icon: "🌳", en: "I have roots in the ground, a wooden trunk, and green leaves. What am I?", vi: "Tôi có rễ dưới đất, thân gỗ và lá xanh. Tôi là gì?", ans: "A tree", ansVi: "Cái cây" },
+{ icon: "🐢", en: "I carry my house on my back and walk very slowly. What am I?", vi: "Tôi cõng ngôi nhà trên lưng và bước đi rất chậm chạp. Tôi là gì?", ans: "A turtle", ansVi: "Con rùa" },
+{ icon: "🐘", en: "I am huge and gray, with big ears and a long trunk. What am I?", vi: "Tôi to lớn màu xám, có đôi tai to và cái vòi dài. Tôi là gì?", ans: "An elephant", ansVi: "Con voi" },
+{ icon: "🐧", en: "I am a black and white bird that cannot fly, but I swim very well. What am I?", vi: "Tôi là loài chim đen trắng không biết bay nhưng bơi rất giỏi. Tôi là gì?", ans: "A penguin", ansVi: "Chim cánh cụt" },
+{ icon: "🕷️", en: "I have eight legs and spin sticky webs to catch bugs. What am I?", vi: "Tôi có tám chân và giăng tơ dính để bắt côn trùng. Tôi là gì?", ans: "A spider", ansVi: "Con nhện" },
+{ icon: "🐸", en: "I am green, I live near ponds, I jump high, and I say 'ribbit'. What am I?", vi: "Tôi màu xanh, sống gần ao hồ, nhảy cao và kêu 'ộp ộp'. Tôi là gì?", ans: "A frog", ansVi: "Con ếch" },
+{ icon: "🦉", en: "I have big round eyes, I sleep during the day, and hunt at night. What am I?", vi: "Tôi có đôi mắt tròn to, ngủ ban ngày và đi săn ban đêm. Tôi là gì?", ans: "An owl", ansVi: "Con cú mèo" },
+{ icon: "🦈", en: "I live in the ocean, have sharp teeth, and a fin on my back. What am I?", vi: "Tôi sống ở đại dương, có răng sắc nhọn và vây trên lưng. Tôi là gì?", ans: "A shark", ansVi: "Cá mập" },
+{ icon: "🐪", en: "I live in the desert and have humps on my back to store energy. What am I?", vi: "Tôi sống ở sa mạc và có bướu trên lưng để dự trữ năng lượng. Tôi là gì?", ans: "A camel", ansVi: "Con lạc đà" },
+{ icon: "🍎", en: "I am crunchy, red or green, and one of me a day keeps the doctor away. What am I?", vi: "Tôi giòn, màu đỏ hoặc xanh, ăn một quả mỗi ngày giúp tránh xa bác sĩ. Tôi là gì?", ans: "An apple", ansVi: "Quả táo" },
+{ icon: "🥕", en: "I am long, orange, grow underground, and rabbits love me. What am I?", vi: "Tôi dài, màu cam, mọc dưới đất và loài thỏ rất thích tôi. Tôi là gì?", ans: "A carrot", ansVi: "Củ cà rốt" },
+{ icon: "🧀", en: "I am made from milk, often yellow with holes, and mice love me. What am I?", vi: "Tôi làm từ sữa, thường màu vàng có lỗ và chuột rất thích tôi. Tôi là gì?", ans: "Cheese", ansVi: "Phô mai" },
+{ icon: "🍯", en: "I am golden, sweet, sticky, and made by bees. What am I?", vi: "Tôi màu vàng óng, ngọt ngào, dẻo quánh và do ong tạo ra. Tôi là gì?", ans: "Honey", ansVi: "Mật ong" },
+{ icon: "🍕", en: "I am round, baked with cheese and tomato sauce, and cut into triangles. What am I?", vi: "Tôi hình tròn, nướng với phô mai và sốt cà chua, cắt thành hình tam giác. Tôi là gì?", ans: "Pizza", ansVi: "Bánh Pizza" },
+{ icon: "🍦", en: "I am sweet, cold, served in a cone, and melt if you eat too slowly. What am I?", vi: "Tôi ngọt, lạnh, đựng trong ốc quế và tan chảy nếu bạn ăn chậm. Tôi là gì?", ans: "Ice cream", ansVi: "Kem ốc quế" },
+{ icon: "👨‍⚕️", en: "I wear a white coat, work in a hospital, and help sick people get better. Who am I?", vi: "Tôi mặc áo blouse trắng, làm ở bệnh viện và chữa bệnh cho mọi người. Tôi là ai?", ans: "A doctor", ansVi: "Bác sĩ" },
+{ icon: "🧑‍🏫", en: "I write on the board, give homework, and help students learn. Who am I?", vi: "Tôi viết lên bảng, giao bài tập và giúp học sinh học tập. Tôi là ai?", ans: "A teacher", ansVi: "Giáo viên" },
+{ icon: "👨‍🚒", en: "I drive a red truck and use water hoses to put out fires. Who am I?", vi: "Tôi lái xe tải đỏ và dùng vòi phun nước để dập lửa. Tôi là ai?", ans: "A firefighter", ansVi: "Lính cứu hỏa" },
+{ icon: "👨‍🍳", en: "I wear a tall white hat and cook delicious meals in a restaurant. Who am I?", vi: "Tôi đội mũ trắng cao và nấu những món ăn ngon trong nhà hàng. Tôi là ai?", ans: "A chef", ansVi: "Đầu bếp" },
+{ icon: "👨‍🚀", en: "I wear a spacesuit and travel in a rocket to the moon and stars. Who am I?", vi: "Tôi mặc đồ du hành và bay bằng tên lửa lên mặt trăng, các vì sao. Tôi là ai?", ans: "An astronaut", ansVi: "Phi hành gia" },
+{ icon: "🧭", en: "I have a spinning needle that always points North to guide travelers. What am I?", vi: "Tôi có chiếc kim xoay luôn chỉ hướng Bắc để dẫn đường. Tôi là gì?", ans: "A compass", ansVi: "La bàn" },
+{ icon: "🧲", en: "I have a North and South pole, and I pull iron and steel toward me. What am I?", vi: "Tôi có cực Bắc và cực Nam, hút sắt thép về phía mình. Tôi là gì?", ans: "A magnet", ansVi: "Nam châm" },
+{ icon: "🔋", en: "I store energy inside me to power your toys, remotes, and phones. What am I?", vi: "Tôi tích trữ năng lượng bên trong để chạy đồ chơi, điều khiển và điện thoại. Tôi là gì?", ans: "A battery", ansVi: "Viên pin" },
+{ icon: "🔔", en: "Shake me or hit me and I ring loudly to get everyone's attention. What am I?", vi: "Lắc hoặc gõ vào tôi, tôi sẽ reo vang để thu hút sự chú ý. Tôi là gì?", ans: "A bell", ansVi: "Cái chuông" },
+{ icon: "🪜", en: "I lean against a wall and have rungs so you can climb up high. What am I?", vi: "Tôi tựa vào tường và có các bậc ngang để bạn trèo lên cao. Tôi là gì?", ans: "A ladder", ansVi: "Cái thang" },
+{ icon: "🔒", en: "I keep your bicycle or door safe, and only the right key opens me. What am I?", vi: "Tôi giữ an toàn cho xe đạp hoặc cửa, chỉ chìa khóa đúng mới mở được. Tôi là gì?", ans: "A padlock", ansVi: "Ổ khóa" },
+{ icon: "✉️", en: "I am made of paper, hold your letter inside, and need a stamp to travel. What am I?", vi: "Tôi làm bằng giấy, đựng thư bên trong và cần dán tem để gửi đi. Tôi là gì?", ans: "An envelope", ansVi: "Phong bì thư" },
+{ icon: "🎒", en: "You put your books inside me and carry me on your shoulders to school. What am I?", vi: "Bạn bỏ sách vở vào trong tôi và đeo trên vai đến trường. Tôi là gì?", ans: "A backpack", ansVi: "Ba lô / Cặp sách" },
+{ icon: "🧼", en: "Rub me with water and I make bubbles to wash away dirt from your hands. What am I?", vi: "Xoa tôi với nước, tôi tạo bọt để rửa sạch bụi bẩn trên tay bạn. Tôi là gì?", ans: "Soap", ansVi: "Xà phòng" },
+{ icon: "🧣", en: "Wrap me around your neck in winter to stay warm and cozy. What am I?", vi: "Quấn tôi quanh cổ vào mùa đông để giữ ấm áp. Tôi là gì?", ans: "A scarf", ansVi: "Khăn quàng cổ" },
+{ icon: "🥁", en: "Hit my top with two wooden sticks and I make a loud beat. What am I?", vi: "Gõ lên mặt tôi bằng hai chiếc dùi gỗ, tôi tạo ra nhịp trống vang dội. Tôi là gì?", ans: "A drum", ansVi: "Cái trống" },
+{ icon: "🎸", en: "I have six strings and a wooden body; strum me to play music. What am I?", vi: "Tôi có sáu dây và thân gỗ; gảy tôi để chơi nhạc. Tôi là gì?", ans: "A guitar", ansVi: "Đàn ghi-ta" },
+{ icon: "🔭", en: "Look through my lens at night to see distant stars and planets up close. What am I?", vi: "Nhìn qua thấu kính của tôi vào ban đêm để thấy rõ các ngôi sao và hành tinh xa xôi. Tôi là gì?", ans: "A telescope", ansVi: "Kính thiên văn" },
+{ icon: "🔬", en: "Scientists use me to see tiny germs and cells invisible to the eye. What am I?", vi: "Các nhà khoa học dùng tôi để nhìn vi khuẩn và tế bào nhỏ bé mắt thường không thấy. Tôi là gì?", ans: "A microscope", ansVi: "Kính hiển vi" },
+{ icon: "✈️", en: "I have wings and engines, and I carry passengers high above the clouds. What am I?", vi: "Tôi có cánh và động cơ, chở hành khách bay cao trên những đám mây. Tôi là gì?", ans: "An airplane", ansVi: "Máy bay" },
+{ icon: "🚢", en: "I am huge, float on the ocean, and carry people or cargo across the sea. What am I?", vi: "Tôi khổng lồ, nổi trên đại dương và chở người hoặc hàng hóa vượt biển. Tôi là gì?", ans: "A ship", ansVi: "Con tàu thủy" },
+{ icon: "🚂", en: "I run on steel tracks, pull many cars behind me, and blow a whistle. What am I?", vi: "Tôi chạy trên đường ray thép, kéo theo nhiều toa phía sau và kéo còi. Tôi là gì?", ans: "A train", ansVi: "Tàu hỏa" },
+{ icon: "🌋", en: "I look like a mountain, but sometimes I erupt with hot red lava and ash. What am I?", vi: "Tôi trông giống ngọn núi nhưng đôi khi phun trào dung nham đỏ rực và tro bụi. Tôi là gì?", ans: "A volcano", ansVi: "Núi lửa" },
+{ icon: "🌵", en: "I live in dry deserts, store water inside, and am covered in sharp spines. What am I?", vi: "Tôi sống ở sa mạc khô cằn, trữ nước bên trong và đầy gai nhọn bên ngoài. Tôi là gì?", ans: "A cactus", ansVi: "Cây xương rồng" },
+{ icon: "🌻", en: "I am a tall yellow flower that always turns my face toward the sun. What am I?", vi: "Tôi là loài hoa vàng cao lớn luôn hướng mặt về phía mặt trời. Tôi là gì?", ans: "A sunflower", ansVi: "Hoa hướng dương" },
+{ icon: "🦋", en: "I start life as a crawling caterpillar, then grow colorful wings to fly. What am I?", vi: "Tôi bắt đầu cuộc đời là sâu bướm bò dưới đất, sau đó mọc cánh sặc sỡ để bay. Tôi là gì?", ans: "A butterfly", ansVi: "Con bướm" },
+{ icon: "🧲", en: "What is full of water, floats in the sky, and brings rain to the earth?", vi: "Cái gì chứa đầy nước, trôi trên bầu trời và mang mưa xuống mặt đất?", ans: "A raincloud", ansVi: "Đám mây mưa" },
+{ icon: "🤫", en: "If you have me, you want to share me. If you share me, you haven't got me. What am I?", vi: "Nếu có tôi bạn muốn chia sẻ, nhưng khi chia sẻ rồi thì bạn không còn giữ tôi nữa. Tôi là gì?", ans: "A secret", ansVi: "Điều bí mật" },
+{ icon: "🗣️", en: "I speak without a mouth and hear without ears. I come alive with wind. What am I?", vi: "Tôi nói không cần miệng, nghe không cần tai và sống dậy nhờ gió. Tôi là gì?", ans: "An echo", ansVi: "Tiếng vang" }
+);
+var score = 0, count = 0, used = new Array(), cur = null, locked = false;
+var ctx = null, timer = null, noteIdx = 0, bgmOn = false;
+var notes = new Array(261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 587.33, 440.00, 349.23);
+function initCtx() {
+if (!ctx) {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (AC) ctx = new AC();
+}
+if (ctx && ctx.state === "suspended") ctx.resume();
+}
+function beep(freq, dur, type, vol) {
+try {
+initCtx();
+if (!ctx) return;
+var o = ctx.createOscillator(), g = ctx.createGain();
+o.type = type || "sine";
+o.frequency.value = freq;
+g.gain.setValueAtTime(vol || 0.04, ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+o.connect(g); g.connect(ctx.destination);
+o.start(); o.stop(ctx.currentTime + dur);
+} catch (e) {}
+}
+/* ÂM THANH HIỆU ỨNG KHI BẤM NÚT */
+function playClickSound() {
+try {
+initCtx();
+if (!ctx) return;
+var now = ctx.currentTime;
+var o = ctx.createOscillator();
+var g = ctx.createGain();
+o.type = "sine";
+o.frequency.setValueAtTime(680, now);
+o.frequency.exponentialRampToValueAtTime(980, now + 0.06);
+g.gain.setValueAtTime(0.12, now);
+g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+o.connect(g);
+g.connect(ctx.destination);
+o.start(now);
+o.stop(now + 0.075);
+} catch (e) {}
+}
+function startBgm() {
+stopBgm();
+bgmOn = true;
+document.getElementById("btn-bgm").textContent = "🔊 Nhạc: Bật";
+timer = setInterval(function() {
+if (bgmOn) {
+beep(notes.at(noteIdx), 0.3, "sine", 0.025);
+noteIdx = (noteIdx + 1) % notes.length;
+}
+}, 340);
+}
+function stopBgm() {
+bgmOn = false;
+if (timer) clearInterval(timer);
+document.getElementById("btn-bgm").textContent = "🔇 Nhạc: Tắt";
+}
+function speak(text, langCode, onDone) {
+try {
+if ("speechSynthesis" in window) {
+window.speechSynthesis.cancel();
+var u = new SpeechSynthesisUtterance(text);
+u.lang = langCode || "en-US";
+u.rate = 0.95;
+if (onDone) {
+var called = false;
+u.onend = function() { if (!called) { called = true; onDone(); } };
+setTimeout(function() { if (!called) { called = true; onDone(); } }, 4500);
+}
+window.speechSynthesis.speak(u);
+} else if (onDone) {
+onDone();
+}
+} catch (e) {
+if (onDone) onDone();
+}
+}
+function playVictoryMusic5s() {
+try {
+initCtx();
+if (!ctx) return;
+var winScale = new Array(
+523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50,
+587.33, 739.99, 880.00, 1174.66, 880.00, 1174.66,
+659.25, 783.99, 987.77, 1318.51, 1046.50, 1318.51, 1567.98
+);
+for (var i = 0; i < 20; i++) {
+(function(idx) {
+setTimeout(function() {
+var f = winScale.at(idx % winScale.length);
+beep(f, 0.35, "triangle", 0.16);
+}, idx * 250);
+})(i);
+}
+} catch (e) {}
+}
+function launchBigFireworks5s() {
+var canvas = document.getElementById("fx-canvas");
+var c = canvas.getContext("2d");
+canvas.classList.remove("hidden");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+var particles = new Array();
+var colors = new Array("#ff2a2a", "#ff9500", "#ffd700", "#22c55e", "#06b6d4", "#3b82f6", "#a855f7", "#ec4899");
+function createBigBurst(x, y) {
+for (var i = 0; i < 110; i++) {
+var angle = (Math.PI * 2 * i) / 110 + (Math.random() - 0.5) * 0.15;
+var speed = 3 + Math.random() * 9.5;
+particles.push({
+x: x, y: y,
+vx: Math.cos(angle) * speed,
+vy: Math.sin(angle) * speed,
+alpha: 1,
+decay: 0.01 + Math.random() * 0.012,
+color: colors.at(Math.floor(Math.random() * colors.length)),
+size: 3.5 + Math.random() * 3.5
+});
+}
+}
+createBigBurst(canvas.width * 0.25, canvas.height * 0.35);
+createBigBurst(canvas.width * 0.75, canvas.height * 0.35);
+setTimeout(function() { createBigBurst(canvas.width * 0.5, canvas.height * 0.25); }, 300);
+var burstTimer = setInterval(function() {
+var rx = canvas.width * (0.15 + Math.random() * 0.7);
+var ry = canvas.height * (0.15 + Math.random() * 0.45);
+createBigBurst(rx, ry);
+}, 450);
+var running = true;
+function render() {
+if (!running) return;
+c.clearRect(0, 0, canvas.width, canvas.height);
+for (var i = particles.length - 1; i >= 0; i--) {
+var p = particles.at(i);
+p.x += p.vx;
+p.y += p.vy;
+p.vx *= 0.98;
+p.vy = p.vy * 0.98 + 0.08;
+p.alpha -= p.decay;
+if (p.alpha <= 0) {
+particles.splice(i, 1);
+} else {
+c.save();
+c.globalAlpha = p.alpha;
+c.fillStyle = p.color;
+c.beginPath();
+c.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+c.fill();
+c.restore();
+}
+}
+requestAnimationFrame(render);
+}
+render();
+setTimeout(function() { clearInterval(burstTimer); }, 4200);
+setTimeout(function() {
+running = false;
+c.clearRect(0, 0, canvas.width, canvas.height);
+canvas.classList.add("hidden");
+}, 5200);
+}
+function updateUI() {
+document.getElementById("lbl-score").textContent = score;
+document.getElementById("bar-progress").style.width = Math.min(score, 100) + "%";
+}
+function goHome() {
+playClickSound();
+stopBgm();
+if ("speechSynthesis" in window) {
+window.speechSynthesis.cancel();
+}
+document.getElementById("modal-win").classList.add("hidden");
+document.getElementById("screen-game").classList.add("hidden");
+document.getElementById("screen-bye").classList.add("hidden");
+document.getElementById("screen-start").classList.remove("hidden");
+}
+function exitApp() {
+playClickSound();
+stopBgm();
+if ("speechSynthesis" in window) {
+window.speechSynthesis.cancel();
+}
+try { window.close(); } catch (e) {}
+document.getElementById("screen-start").classList.add("hidden");
+document.getElementById("screen-bye").classList.remove("hidden");
+}
+function loadNext(autoSpeak) {
+locked = false;
+count++;
+document.getElementById("lbl-count").textContent = "Câu hỏi #" + count;
+document.getElementById("box-msg").classList.add("hidden");
+document.getElementById("btn-next").classList.add("hidden");
+document.getElementById("txt-vi").classList.add("hidden");
+if (used.length >= DATA.length) used = new Array();
+var idx;
+do { idx = Math.floor(Math.random() * DATA.length); } while (used.indexOf(idx) !== -1);
+used.push(idx);
+cur = DATA.at(idx);
+document.getElementById("txt-en").textContent = '"' + cur.en + '"';
+document.getElementById("txt-vi").textContent = "Dịch: " + cur.vi;
+var pool = new Array(cur);
+while (pool.length < 4) {
+var r = DATA.at(Math.floor(Math.random() * DATA.length));
+var dup = false;
+for (var i = 0; i < pool.length; i++) if (pool.at(i).ans === r.ans) dup = true;
+if (!dup) pool.push(r);
+}
+pool.sort(function() { return Math.random() - 0.5; });
+var box = document.getElementById("box-options");
+box.innerHTML = "";
+var abc = new Array("A", "B", "C", "D");
+for (var j = 0; j < pool.length; j++) {
+(function(item, letter) {
+var btn = document.createElement("button");
+btn.className = "opt";
+btn.dataset.ans = item.ans;
+var b = document.createElement("span"); b.className = "badge"; b.textContent = letter;
+var ic = document.createElement("span"); ic.className = "ico"; ic.textContent = item.icon;
+var wrap = document.createElement("div");
+var t1 = document.createElement("div"); t1.className = "txt-en"; t1.textContent = item.ans;
+var t2 = document.createElement("div"); t2.className = "txt-vi"; t2.textContent = item.ansVi;
+wrap.appendChild(t1); wrap.appendChild(t2);
+btn.appendChild(b); btn.appendChild(ic); btn.appendChild(wrap);
+btn.onclick = function() {
+if (locked) return;
+locked = true;
+playClickSound();
+var all = box.querySelectorAll(".opt");
+for (var k = 0; k < all.length; k++) {
+all.item(k).disabled = true;
+if (all.item(k).dataset.ans === cur.ans) all.item(k).classList.add("ok");
+}
+var msg = document.getElementById("box-msg");
+msg.className = "msg";
+if (item.ans === cur.ans) {
+score += 10;
+updateUI();
+beep(523.25, 0.2, "triangle", 0.15);
+setTimeout(function() { beep(783.99, 0.3, "triangle", 0.15); }, 120);
+msg.classList.add("ok");
+msg.textContent = "🎉 CHÍNH XÁC (+10 điểm)! Đáp án: " + cur.ans + " (" + cur.ansVi + ")";
+if (score >= 100) {
+stopBgm();
+playVictoryMusic5s();
+launchBigFireworks5s();
+speak("Chúc mừng chiến thắng! Bạn đã xuất sắc đạt 100 điểm!", "vi-VN");
+setTimeout(function() {
+document.getElementById("modal-win").classList.remove("hidden");
+}, 5000);
+return;
+}
+} else {
+btn.classList.add("no");
+beep(130, 0.4, "sawtooth", 0.15);
+msg.classList.add("no");
+msg.textContent = "❌ CHƯA ĐÚNG! Đáp án đúng là: " + cur.ans + " (" + cur.ansVi + ")";
+}
+speak(cur.ans, "en-US");
+document.getElementById("btn-next").classList.remove("hidden");
+};
+box.appendChild(btn);
+})(pool.at(j), abc.at(j));
+}
+if (autoSpeak !== false) {
+speak(cur.en, "en-US");
+}
+}
+document.getElementById("btn-start").onclick = function() {
+playClickSound();
+document.getElementById("screen-start").classList.add("hidden");
+document.getElementById("screen-game").classList.remove("hidden");
+score = 0; count = 0; used = new Array();
+updateUI();
+startBgm();
+loadNext(false);
+speak("Chào mừng bạn đến với trò chơi Câu đố tiếng Anh! Chúng ta cùng bắt đầu nhé!", "vi-VN", function() {
+if (cur && !document.getElementById("screen-game").classList.contains("hidden")) {
+speak(cur.en, "en-US");
+}
+});
+};
+document.getElementById("btn-restart").onclick = function() {
+playClickSound();
+document.getElementById("modal-win").classList.add("hidden");
+score = 0; count = 0; used = new Array();
+updateUI();
+startBgm();
+loadNext(false);
+speak("Chào mừng bạn quay trở lại! Cùng chinh phục 100 điểm nào!", "vi-VN", function() {
+if (cur && !document.getElementById("screen-game").classList.contains("hidden")) {
+speak(cur.en, "en-US");
+}
+});
+};
+document.getElementById("btn-exit").onclick = exitApp;
+document.getElementById("btn-back-start").onclick = goHome;
+document.getElementById("btn-home").onclick = goHome;
+document.getElementById("btn-win-home").onclick = goHome;
+document.getElementById("btn-bgm").onclick = function() {
+playClickSound();
+if (bgmOn) stopBgm(); else startBgm();
+};
+document.getElementById("btn-speak").onclick = function() {
+playClickSound();
+if (cur) speak(cur.en, "en-US");
+};
+document.getElementById("btn-sub").onclick = function() {
+playClickSound();
+document.getElementById("txt-vi").classList.toggle("hidden");
+};
+document.getElementById("btn-next").onclick = function() {
+playClickSound();
+loadNext(true);
+};
+})();
+
+
+
+</script>
+</body>
+</html>
